@@ -53,7 +53,7 @@ orderRouter.put(
   }),
 );
 
-orderRouter.post('/', (req, res, next) => {
+orderRouter.use((req, res, next) => {
   if (enableChaos && Math.random() < 0.5) {
     throw new StatusCodeError('Chaos monkey', 500);
   }

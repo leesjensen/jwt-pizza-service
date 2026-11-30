@@ -61,31 +61,31 @@ while true; do
   echo "Login diner..." $( [ -z "$token" ] && echo "false" || echo "true" )
   result=$(execute_curl "-X POST $host/api/order -H 'Content-Type: application/json' -d '{\"franchiseId\": 1, \"storeId\":1, \"items\":[{ \"menuId\": 1, \"description\": \"Veggie\", \"price\": 0.05 }]}'  -H \"Authorization: Bearer $token\"")
   echo "Bought a pizza..." $result
-  sleep 20
+  sleep 2
   result=$(execute_curl "-X DELETE $host/api/auth -H \"Authorization: Bearer $token\"")
   echo "Logging out diner..." $result
-  sleep 30
+  sleep 5
 done &
 pid4=$!
 
 # Simulate a failed pizza order every 5 minutes
-while true; do
-  token=$(login "d@jwt.com" "diner")
-  echo "Login hungry diner..." $( [ -z "$token" ] && echo "false" || echo "true" )
+# while true; do
+#   token=$(login "d@jwt.com" "diner")
+#   echo "Login hungry diner..." $( [ -z "$token" ] && echo "false" || echo "true" )
 
-  items='{ "menuId": 1, "description": "Veggie", "price": 0.05 }'
-  for (( i=0; i < 21; i++ ))
-  do items+=', { "menuId": 1, "description": "Veggie", "price": 0.05 }'
-  done
+#   items='{ "menuId": 1, "description": "Veggie", "price": 0.05 }'
+#   for (( i=0; i < 21; i++ ))
+#   do items+=', { "menuId": 1, "description": "Veggie", "price": 0.05 }'
+#   done
   
-  result=$(execute_curl "-X POST $host/api/order -H 'Content-Type: application/json' -d '{\"franchiseId\": 1, \"storeId\":1, \"items\":[$items]}'  -H \"Authorization: Bearer $token\"")
-  echo "Bought too many pizzas..." $result  
-  sleep 5
-  result=$(execute_curl "-X DELETE $host/api/auth -H \"Authorization: Bearer $token\"")
-  echo "Logging out hungry diner..." $result
-  sleep 295
-done &
-pid5=$!
+#   result=$(execute_curl "-X POST $host/api/order -H 'Content-Type: application/json' -d '{\"franchiseId\": 1, \"storeId\":1, \"items\":[$items]}'  -H \"Authorization: Bearer $token\"")
+#   echo "Bought too many pizzas..." $result  
+#   sleep 5
+#   result=$(execute_curl "-X DELETE $host/api/auth -H \"Authorization: Bearer $token\"")
+#   echo "Logging out hungry diner..." $result
+#   sleep 295
+# done &
+# pid5=$!
 
 
 # Wait for the background processes to complete
