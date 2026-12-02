@@ -10,7 +10,7 @@ authRouter.docs = [
   {
     method: 'POST',
     path: '/api/auth',
-    description: 'Register a new user',
+    description: 'Register a new user!',
     example: `curl -X POST localhost:3000/api/auth -d '{"name":"pizza diner", "email":"d@jwt.com", "password":"diner"}' -H 'Content-Type: application/json'`,
     response: { user: { id: 2, name: 'pizza diner', email: 'd@jwt.com', roles: [{ role: 'diner' }] }, token: 'tttttt' },
   },
@@ -66,7 +66,7 @@ authRouter.post(
     const user = await DB.addUser({ name, email, password, roles: [{ role: Role.Diner }] });
     const auth = await setAuth(user);
     res.json({ user: user, token: auth });
-  })
+  }),
 );
 
 // login
@@ -77,7 +77,7 @@ authRouter.put(
     const user = await DB.getUser(email, password);
     const auth = await setAuth(user);
     res.json({ user: user, token: auth });
-  })
+  }),
 );
 
 // logout
@@ -87,7 +87,7 @@ authRouter.delete(
   asyncHandler(async (req, res) => {
     await clearAuth(req);
     res.json({ message: 'logout successful' });
-  })
+  }),
 );
 
 async function setAuth(user) {
