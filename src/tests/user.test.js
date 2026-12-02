@@ -8,6 +8,7 @@ function randomName() {
 test('delete user', async () => {
   const testUser = { name: 'delete me', email: `${randomName()}@test.com`, password: 'a' };
   const registerRes = await request(app).post('/api/auth').send(testUser);
+  expect(registerRes.status).toBe(200);
 
   const userId = registerRes.body.user.id;
   const authToken = registerRes.body.token;
