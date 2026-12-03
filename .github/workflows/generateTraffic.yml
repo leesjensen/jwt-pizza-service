@@ -2,6 +2,11 @@ name: Generate traffic
 
 on:
   workflow_dispatch:
+    inputs:
+      host:
+        description: 'Host to generate traffic against'
+        required: true
+        type: string
 jobs:
   generate-traffic:
     runs-on: ubuntu-latest
@@ -9,4 +14,4 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Run traffic generation script
-        run: bash generatePizzaTraffic.sh
+        run: bash generatePizzaTraffic.sh ${{ github.event.inputs.host }}
