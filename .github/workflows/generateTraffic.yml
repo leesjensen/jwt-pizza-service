@@ -1,0 +1,12 @@
+name: Generate traffic
+
+on:
+  workflow_dispatch:
+jobs:
+  generate-traffic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run traffic generation script
+        run: bash generatePizzaTraffic.sh
